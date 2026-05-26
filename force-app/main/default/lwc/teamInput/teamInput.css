@@ -1,0 +1,47 @@
+.team-input-card {
+    padding: 0.75rem 1rem;
+    border: 1px solid #d8dde6;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.label {
+    font-size: 0.75rem;
+    color: #54698d;
+    text-transform: uppercase;
+    margin: 0 0 0.5rem 0;
+}
+
+.team {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #16325c;
+    margin: 0;
+}
+
+.team-field {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    box-sizing: border-box;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 0.5rem;
+    background: #0070d2;
+    color: #fff;
+    border: none;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit-btn:disabled {
+    background: #c9c9c9;
+    cursor: not-allowed;
+}

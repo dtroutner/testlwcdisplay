@@ -1,0 +1,5 @@
+{
+  "title" : "Favorite Team",
+  "description" : "User's favorite football team. Test type for validating CLT inline rendering in MIAW.",
+  "lightning:type" : "@apexClassType/c__FavoriteTeam"
+}

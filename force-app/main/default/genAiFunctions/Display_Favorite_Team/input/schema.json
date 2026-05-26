@@ -1,0 +1,13 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "team" : {
+      "title" : "Team",
+      "description" : "Optional favorite team supplied by the agent. If blank, defaults to Go Sports.",
+      "lightning:type" : "@apexClassType/c__FavoriteTeam",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

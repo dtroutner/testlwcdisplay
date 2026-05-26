@@ -1,0 +1,22 @@
+<template>
+    <div class="team-input-card">
+        <template lwc:if={submitted}>
+            <p class="label">Submitted</p>
+            <p class="team">{submittedTeam}</p>
+        </template>
+        <template lwc:else>
+            <p class="label">What's your favorite football team?</p>
+            <input
+                type="text"
+                value={typedTeam}
+                oninput={handleInput}
+                placeholder="Enter team name (optional)"
+                disabled={isDisabled}
+                class="team-field"
+            />
+            <button onclick={handleSubmit} disabled={isDisabled} class="submit-btn">
+                Submit
+            </button>
+        </template>
+    </div>
+</template>

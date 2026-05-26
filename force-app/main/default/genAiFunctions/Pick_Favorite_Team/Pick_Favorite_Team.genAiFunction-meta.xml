@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Renders the teamInput LWC inline so the user can type their favorite team. Tests the CLT editor path in MIAW. The action runs after the user submits via the LWC.</description>
+    <developerName>Pick_Favorite_Team</developerName>
+    <invocationTarget>PickTeamAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+    <localDeveloperName>Pick_Favorite_Team</localDeveloperName>
+    <masterLabel>Pick Favorite Team</masterLabel>
+</GenAiFunction>

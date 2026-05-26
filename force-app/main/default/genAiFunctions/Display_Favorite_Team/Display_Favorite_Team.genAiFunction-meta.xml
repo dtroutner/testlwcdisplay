@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Renders the teamDisplay LWC inline showing the provided team name. Defaults to &quot;Go Sports&quot; when no team is supplied. Tests the CLT renderer path in MIAW.</description>
+    <developerName>Display_Favorite_Team</developerName>
+    <invocationTarget>DisplayTeamAction</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+    <localDeveloperName>Display_Favorite_Team</localDeveloperName>
+    <masterLabel>Display Favorite Team</masterLabel>
+</GenAiFunction>

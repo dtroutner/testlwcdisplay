@@ -1,0 +1,167 @@
+system:
+    instructions: "You are a test agent. Your only job is to validate that Custom Lightning Types render inline in MIAW. Keep responses short."
+    messages:
+        welcome: |
+            Hi! I'm a test agent. What's your favorite football team?
+        error: "Sorry, something went wrong."
+
+config:
+    agent_label: "LWC Display"
+    agent_template: "SvcCopilotTmpl__AgentforceServiceAgent"
+    developer_name: "LWC_Display"
+    description: "Minimal test agent for validating CLT inline rendering in MIAW. Asks for a favorite football team, then renders it via two paths: renderer (Display_Favorite_Team) and editor (Pick_Favorite_Team)."
+    default_agent_user: "agentforce_service_agent@00dj0000000htlp.com.uat"
+
+variables:
+    EndUserId: linked string
+        source: @MessagingSession.MessagingEndUserId
+        description: "MessagingEndUser Id"
+    RoutableId: linked string
+        source: @MessagingSession.Id
+        description: "MessagingSession Id"
+    ContactId: linked string
+        source: @MessagingEndUser.ContactId
+        description: "MessagingEndUser ContactId"
+    EndUserLanguage: linked string
+        source: @MessagingSession.EndUserLanguage
+        description: "Conversation language"
+    VoiceCallId: linked string
+        description: "This variable may also be referred to as Voice Call Id"
+        source: @VoiceCall.Id
+
+language:
+    additional_locales: "en_GB"
+    default_locale: "en_US"
+    all_additional_locales: False
+
+knowledge:
+    rag_feature_config_id: ""
+    citations_url: ""
+    citations_enabled: False
+
+
+subagent Team_Test_Topic:
+    label: "Team Test Topic"
+    description: "Test topic for CLT inline rendering. Handles two paths: renderer (display the team via teamDisplay LWC) and editor (collect the team via teamInput LWC)."
+
+    reasoning:
+        instructions: ->
+            | Your job is to test the LWC display in MIAW. Follow these rules:
+
+              IF the user's message is "tracking" or mentions a tracking number:
+                Invoke {!@actions.Get_Package_Tracking} with trackingNumber = "1Z999AA10123456784".
+                The packageTrackingMap LWC should render inline showing package info.
+                After the action returns, respond with one short line: "Package found!"
+
+              IF the user's message contains a team name (e.g. "Lakers", "Knicks", "Cowboys", "I like the Yankees", etc.):
+                Invoke {!@actions.Display_Favorite_Team} passing team.teamName = the team they named.
+                The teamDisplay LWC should render inline showing their team.
+                After the action returns, respond with one short line: "There you go!"
+
+              IF the user's message is "editor", "use the form", "let me pick", "show me the picker", "pick a team", or similar:
+                Invoke {!@actions.Pick_Favorite_Team} with NO team value passed.
+                The teamInput LWC should render inline so the user can type their team.
+                After the action returns, respond with one short line: "Got it!"
+
+              IF the user's message is unclear or doesn't mention a team:
+                Invoke {!@actions.Display_Favorite_Team} with NO team value passed.
+                The teamDisplay LWC should render inline showing "Go Sports" as the default.
+                After the action returns, respond with one short line: "Here's the default."
+
+              Do NOT respond without invoking one of the actions in the same turn. The whole point of this conversation is to render an LWC.
+
+        actions:
+            Get_Package_Tracking: @actions.Get_Package_Tracking
+                with trackingNumber = "1Z999AA10123456784"
+            Display_Favorite_Team: @actions.Display_Favorite_Team
+            Pick_Favorite_Team: @actions.Pick_Favorite_Team
+                with team = ...
+
+
+    actions:
+        Get_Package_Tracking:
+            label: "Get Package Tracking"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            target: "apex://PackageTrackingAgent"
+            description: "Retrieves package tracking info and renders the packageTrackingMap LWC inline. Reference CLT diagnostic test."
+        
+            inputs:
+                "trackingNumber": string
+                    description: "The package tracking number."
+                    label: "Tracking Number"
+                    is_required: True
+                    is_user_input: False
+        
+            outputs:
+                "packageInfo": object
+                    description: "Package tracking information to display via the packageTrackingMap LWC."
+                    label: "Package Info"
+                    is_displayable: True
+                    filter_from_agent: False
+                    complex_data_type_name: "c__PackageTracking"
+        Display_Favorite_Team:
+            label: "Display Favorite Team"
+            require_user_confirmation: False
+            include_in_progress_indicator: False
+            target: "apex://DisplayTeamAction"
+            description: "Renders the teamDisplay LWC inline showing the provided team name. Defaults to 'Go Sports' when no team is supplied. Tests the CLT renderer path."
+        
+            inputs:
+                "team": object
+                    description: "Optional favorite team. Pass team.teamName populated from the user's message. If blank, the action defaults to 'Go Sports'."
+                    label: "Team"
+                    is_required: False
+                    is_user_input: False
+                    complex_data_type_name: "c__FavoriteTeam"
+        
+            outputs:
+                "team": object
+                    description: "The team to render. Bound to the teamDisplay LWC via c__FavoriteTeam source type."
+                    label: "Team"
+                    is_displayable: True
+                    filter_from_agent: False
+                    complex_data_type_name: "c__FavoriteTeam"
+        Pick_Favorite_Team:
+            label: "Pick Favorite Team"
+            require_user_confirmation: False
+            include_in_progress_indicator: False
+            target: "apex://PickTeamAction"
+            description: "Renders the teamInput LWC inline so the user can type their favorite team. Marked required and user-input so the CLT editor renders. Tests the CLT editor path."
+            inputs:
+                "team": object
+                    description: "The favorite team of the user. "
+                    label: "Team"
+                    is_required: True
+                    is_user_input: True
+                    complex_data_type_name: "c__FavoriteTeam"
+            outputs:
+                "team": object
+                    description: "The team the user submitted via the teamInput LWC."
+                    label: "Team"
+                    is_displayable: True
+                    filter_from_agent: False
+                    complex_data_type_name: "c__FavoriteTeam"
+
+start_agent agent_router:
+    label: "Start"
+    description: "Entry point. Routes to Team Test Topic on first message."
+
+    reasoning:
+        instructions: ->
+            | On the user's first message, route to Team_Test_Topic. Do not respond directly.
+        actions:
+            go_to_Team_Test_Topic: @utils.transition to @subagent.Team_Test_Topic
+                description: "Always route here."
+
+connection customer_web_client:
+    adaptive_response_allowed: True
+    outbound_route_name: "flow://Route_to_LWC_Display"
+    outbound_route_type: "OmniChannelFlow"
+    escalation_message: "let's get you taken care of"
+
+modality voice:
+    voice_id: "UgBBYS2sOqTuMpoF3BR0"
+    outbound_speed: 1.0
+    outbound_stability: 0.65
+    outbound_similarity: 0.75

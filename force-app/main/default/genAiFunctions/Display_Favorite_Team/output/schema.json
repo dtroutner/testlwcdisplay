@@ -1,0 +1,15 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "team" : {
+      "title" : "Team",
+      "description" : "The team that was rendered. Bound to the teamDisplay LWC.",
+      "lightning:type" : "@apexClassType/c__FavoriteTeam",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true,
+      "copilotAction:useHydratedPrompt" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

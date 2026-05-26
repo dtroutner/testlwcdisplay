@@ -1,0 +1,14 @@
+{
+  "required" : [ "team" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "team" : {
+      "title" : "Team",
+      "description" : "User-selected favorite team. Required so the CLT editor (teamInput LWC) renders inline for user input. Do NOT pass this via with — Agentforce renders the editor for the user to fill in.",
+      "lightning:type" : "@apexClassType/c__FavoriteTeam",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
